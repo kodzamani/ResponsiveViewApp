@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:;" />
+  <title>Responsive View</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ─── Welcome Screen ──────────────────────────────── -->
+  <div id="welcome-screen">
+    <div class="welcome-content">
+      <img src="../images/logo_in.png" alt="Responsive View" class="welcome-logo" />
+      <h1 class="welcome-title">Welcome, Responsive View</h1>
+      <p class="welcome-subtitle">Test responsive layouts across multiple viewports</p>
+      <button id="welcome-new-btn" class="btn-primary">New Preview</button>
+      <div class="recent-section">
+        <div class="recent-header">
+          <span class="recent-title">Recent URLs</span>
+          <button id="recent-clear-btn" class="btn-text">Clear</button>
+        </div>
+        <ul id="recent-list" class="recent-list"></ul>
+        <p id="recent-empty" class="recent-empty">No recent URLs</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Loading Overlay ────────────────────────────── -->
+  <div id="loading-overlay" hidden>
+    <div class="loading-content">
+      <div class="spinner"></div>
+      <p class="loading-text">Loading viewports…</p>
+    </div>
+  </div>
+
+  <!-- ─── URL Popup Modal ────────────────────────────── -->
+  <div id="url-modal" hidden>
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <h2 class="modal-title">Enter URL</h2>
+      <form id="url-form" autocomplete="off">
+        <input
+          id="url-input"
+          type="text"
+          placeholder="Enter URL — e.g. example.com"
+          spellcheck="false"
+        />
+        <button type="submit" id="go-btn" title="Navigate">Go</button>
+      </form>
+      <span id="url-error" class="error-msg" hidden></span>
+    </div>
+  </div>
+
+  <!-- ─── Toolbar ─────────────────────────────────────── -->
+  <header id="toolbar" hidden>
+    <div class="toolbar-center">
+      <span id="active-url" class="active-url" title=""></span>
+      <button id="toolbar-new-btn" class="btn-toolbar-new-2">New Preview</button>
+      <div class="preset-dropdown" id="preset-dropdown">
+        <button id="preset-dropdown-btn" class="btn-toolbar-new-2">Devices ▾</button>
+        <div id="preset-dropdown-menu" class="preset-dropdown-menu" hidden></div>
+      </div>
+      <div class="screenshot-dropdown" id="screenshot-dropdown">
+        <button id="screenshot-btn" class="btn-toolbar-new-2" title="Capture screenshots">Screenshot ▾</button>
+        <div id="screenshot-dropdown-menu" class="screenshot-dropdown-menu" hidden>
+          <button id="ss-visible-btn" class="screenshot-menu-item">
+            <span class="ss-menu-icon">&#9634;</span>
+            <div class="ss-menu-text">
+              <span class="ss-menu-label">Visible Area</span>
+              <span class="ss-menu-hint">Capture the visible viewport</span>
+            </div>
+          </button>
+          <button id="ss-fullpage-btn" class="screenshot-menu-item">
+            <span class="ss-menu-icon">&#9744;</span>
+            <div class="ss-menu-text">
+              <span class="ss-menu-label">Full Page</span>
+              <span class="ss-menu-hint">Capture the entire page</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar-right">
+      <label class="sync-toggle" title="Synchronized scrolling">
+        <input type="checkbox" id="sync-checkbox" checked />
+        <span>Sync scroll</span>
+      </label>
+    </div>
+  </header>
+
+  <!-- ─── Screenshot Progress Overlay ─────────────── -->
+  <div id="screenshot-progress" hidden>
+    <div class="loading-content">
+      <div class="spinner"></div>
+      <p class="loading-text" id="screenshot-progress-text">Capturing screenshots…</p>
+    </div>
+  </div>
+
+  <!-- ─── Toast Notification ─────────────────────────── -->
+  <div id="toast" class="toast" hidden></div>
+
+  <!-- ─── Viewport grid ──────────────────────────────── -->
+  <main id="viewport-grid" hidden></main>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
